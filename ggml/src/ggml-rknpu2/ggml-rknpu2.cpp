@@ -1203,15 +1203,17 @@ static ggml_backend_buffer_t ggml_backend_rknpu_buffer_type_alloc_buffer(ggml_ba
     ctx->name = "rknpu_virtual_buffer";
 
     static const ggml_backend_buffer_i rknpu_buffer_interface = {
-        /* .free_buffer   = */ ggml_backend_rknpu_buffer_free_buffer,
-        /* .get_base      = */ ggml_backend_rknpu_buffer_get_base,
-        /* .init_tensor   = */ ggml_backend_rknpu_buffer_init_tensor,
-        /* .memset_tensor = */ NULL,
-        /* .set_tensor    = */ ggml_backend_rknpu_buffer_set_tensor,
-        /* .get_tensor    = */ ggml_backend_rknpu_buffer_get_tensor,
-        /* .cpy_tensor    = */ NULL,
-        /* .clear         = */ ggml_backend_rknpu_buffer_clear,
-        /* .reset         = */ NULL,
+        /* .free_buffer    = */ ggml_backend_rknpu_buffer_free_buffer,
+        /* .get_base       = */ ggml_backend_rknpu_buffer_get_base,
+        /* .init_tensor    = */ ggml_backend_rknpu_buffer_init_tensor,
+        /* .memset_tensor  = */ NULL,
+        /* .set_tensor     = */ ggml_backend_rknpu_buffer_set_tensor,
+        /* .get_tensor     = */ ggml_backend_rknpu_buffer_get_tensor,
+        /* .set_tensor_2d  = */ NULL,
+        /* .get_tensor_2d  = */ NULL,
+        /* .cpy_tensor     = */ NULL,
+        /* .clear          = */ ggml_backend_rknpu_buffer_clear,
+        /* .reset          = */ NULL,
     };
 
     return ggml_backend_buffer_init(buft, rknpu_buffer_interface, ctx, size);
@@ -1340,6 +1342,8 @@ static ggml_backend_t ggml_backend_rknpu_device_init_backend(ggml_backend_dev_t 
         /* .free               = */ ggml_backend_rknpu_free,
         /* .set_tensor_async   = */ NULL,
         /* .get_tensor_async   = */ NULL,
+        /* .set_tensor_2d_async= */ NULL,
+        /* .get_tensor_2d_async= */ NULL,
         /* .cpy_tensor_async   = */ NULL,
         /* .synchronize        = */ NULL,
         /* .graph_plan_create  = */ NULL,
